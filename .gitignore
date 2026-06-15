@@ -1,0 +1,40 @@
+# Award B submission data must be empty until evaluation.
+data/*
+!data/.gitkeep
+
+# Local development artifacts must not be submitted.
+local_dev/
+local_dev/task_a_data/
+local_dev/**/*.csv
+local_dev/**/*.parquet
+local_dev/**/*.zip
+local_dev/**/*.png
+local_dev/**/*.jpg
+local_dev/**/*.jpeg
+local_dev/**/*.webp
+local_dev/**/*.docx
+local_dev/**/*.pdf
+
+# Generated outputs.
+reports/*
+!reports/.gitkeep
+submission.csv
+report.pdf
+report_context.json
+report.md
+archive/*
+!archive/README.md
+stress_tests/generated/*
+!stress_tests/generated/.gitkeep
+stress_tests/outputs/*
+!stress_tests/outputs/.gitkeep
+stress_tests/reports/*.csv
+stress_tests/reports/*.json
+stress_tests/reports/*.pdf
+
+# Python and environment artifacts.
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.matplotlib_cache/

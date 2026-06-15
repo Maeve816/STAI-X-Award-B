@@ -1,0 +1,9 @@
+[project]
+name = "staix-award-b-agent"
+version = "0.1.0"
+description = "Autonomous data analysis pipeline workspace for STAI-X Award B"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

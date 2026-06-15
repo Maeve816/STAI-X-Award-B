@@ -1,0 +1,209 @@
+{
+  "workflow_version": "0.1.0",
+  "official_required_outputs": [
+    "submission.csv",
+    "report.pdf"
+  ],
+  "default_command": "python scripts/run_award_b.py --data-dir data --output-dir .",
+  "stages": [
+    {
+      "id": "00_mission_and_constraints",
+      "name": "Mission and constraints",
+      "instruction": "agent_instructions/00_mission_and_constraints.md",
+      "primary_code": [
+        "scripts/run_award_b.py",
+        "src/award_b_agent.py"
+      ],
+      "outputs": [
+        "submission.csv",
+        "report.pdf"
+      ],
+      "fallback": "use_safe_baseline_and_minimal_report",
+      "status": "current"
+    },
+    {
+      "id": "01_file_discovery",
+      "name": "File discovery",
+      "instruction": "agent_instructions/01_file_discovery.md",
+      "primary_code": [
+        "src/data_inspector.py",
+        "scripts/run_award_b.py"
+      ],
+      "outputs": [
+        "data_inspection.json"
+      ],
+      "fallback": "continue_with_available_files",
+      "status": "current"
+    },
+    {
+      "id": "02_data_description_parsing",
+      "name": "DATA_DESCRIPTION parsing",
+      "instruction": "agent_instructions/02_data_description_parsing.md",
+      "primary_code": [
+        "src/task_parser.py"
+      ],
+      "outputs": [
+        "parsed_description"
+      ],
+      "fallback": "infer_from_files_and_sample_submission",
+      "status": "current"
+    },
+    {
+      "id": "03_schema_inference",
+      "name": "Schema inference",
+      "instruction": "agent_instructions/03_schema_inference.md",
+      "primary_code": [
+        "src/schema_inference.py"
+      ],
+      "outputs": [
+        "schema_inference.json"
+      ],
+      "fallback": "sample_submission_first_column_and_prediction_column",
+      "status": "current"
+    },
+    {
+      "id": "04_data_inspection",
+      "name": "Data inspection",
+      "instruction": "agent_instructions/04_data_inspection.md",
+      "primary_code": [
+        "src/data_inspector.py"
+      ],
+      "outputs": [
+        "data_inspection.json"
+      ],
+      "fallback": "warn_and_continue",
+      "status": "current"
+    },
+    {
+      "id": "05_validation_design",
+      "name": "Validation design",
+      "instruction": "agent_instructions/05_validation_design.md",
+      "primary_code": [
+        "src/validation.py",
+        "src/metrics.py"
+      ],
+      "outputs": [
+        "validation_plan.json",
+        "validation_results.csv",
+        "validation_results_summary.json",
+        "validation_metric_diagnostics.json",
+        "validation_notes"
+      ],
+      "fallback": "skip_validation_and_select_conservatively",
+      "status": "current"
+    },
+    {
+      "id": "06_feature_engineering",
+      "name": "Feature engineering",
+      "instruction": "agent_instructions/06_feature_engineering.md",
+      "primary_code": [
+        "src/features.py",
+        "src/panel_history.py"
+      ],
+      "outputs": [
+        "feature_matrix",
+        "feature_notes",
+        "feature_diagnostics.json",
+        "panel_history_diagnostics.json"
+      ],
+      "fallback": "constant_feature",
+      "status": "current"
+    },
+    {
+      "id": "07_modeling_and_selection",
+      "name": "Modeling and selection",
+      "instruction": "agent_instructions/07_modeling_and_selection.md",
+      "primary_code": [
+        "src/models.py"
+      ],
+      "outputs": [
+        "model_diagnostics.csv",
+        "validation_results.csv",
+        "validation_results_summary.json",
+        "model_selection.json",
+        "selected_prediction"
+      ],
+      "fallback": "global_mean_or_group_mean",
+      "status": "current"
+    },
+    {
+      "id": "08_submission_generation",
+      "name": "Submission generation",
+      "instruction": "agent_instructions/08_submission_generation.md",
+      "primary_code": [
+        "src/submission.py",
+        "scripts/check_submission.py"
+      ],
+      "outputs": [
+        "submission.csv"
+      ],
+      "fallback": "replace_invalid_predictions_with_baseline",
+      "status": "current"
+    },
+    {
+      "id": "09_report_generation",
+      "name": "Report generation",
+      "instruction": "agent_instructions/09_report_generation.md",
+      "primary_code": [
+        "src/reporting.py",
+        "scripts/check_report.py"
+      ],
+      "outputs": [
+        "report.md",
+        "report.pdf",
+        "report_context.json"
+      ],
+      "fallback": "minimal_reportlab_pdf",
+      "status": "current"
+    },
+    {
+      "id": "10_observation_and_quality_gates",
+      "name": "Observation and quality gates",
+      "instruction": "agent_instructions/10_observation_and_quality_gates.md",
+      "primary_code": [
+        "src/reviewer_checklist.py",
+        "scripts/check_submission.py",
+        "scripts/check_report.py"
+      ],
+      "outputs": [
+        "quality_check_results"
+      ],
+      "fallback": "repair_or_document_failure",
+      "status": "current"
+    },
+    {
+      "id": "11_fallbacks_and_failure_modes",
+      "name": "Fallbacks and failure modes",
+      "instruction": "agent_instructions/11_fallbacks_and_failure_modes.md",
+      "primary_code": [
+        "src/award_b_agent.py",
+        "src/models.py",
+        "src/submission.py",
+        "src/reporting.py"
+      ],
+      "outputs": [
+        "analysis_summary.json",
+        "validation_plan.json",
+        "feature_diagnostics.json",
+        "model_selection.json"
+      ],
+      "fallback": "safe_baseline_and_documented_limitations",
+      "status": "current"
+    },
+    {
+      "id": "12_official_run_protocol",
+      "name": "Official run protocol",
+      "instruction": "agent_instructions/12_official_run_protocol.md",
+      "primary_code": [
+        "scripts/run_award_b.py",
+        "src/award_b_agent.py"
+      ],
+      "outputs": [
+        "submission.csv",
+        "report.pdf"
+      ],
+      "fallback": "call_run_award_b_analysis_directly",
+      "status": "current"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "project": "staix-award-b-agent",
+  "default_task": "Do the data analysis.",
+  "outputs": ["submission.csv", "report.pdf"]
+}

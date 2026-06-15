@@ -1,0 +1,646 @@
+{
+  "cases": [
+    {
+      "case_id": "case_00_baseline_task_like_synthetic",
+      "description": "Task-like synthetic panel with familiar structural names.",
+      "expected_row_id": "row_id",
+      "expected_target": "rate_per_10000_ed_visits",
+      "expected_time": "period_id",
+      "expected_entity": [
+        "jurisdiction"
+      ],
+      "expected_category": [
+        "overdose_category"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "jurisdiction"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "overdose_category"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_01_renamed_columns",
+      "description": "All key columns and file names are renamed.",
+      "expected_row_id": "case_id",
+      "expected_target": "incident_rate",
+      "expected_time": "month_code",
+      "expected_entity": [
+        "region_code"
+      ],
+      "expected_category": [
+        "event_type"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "region_code"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "event_type"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_02_renamed_target_only",
+      "description": "Target and row ID are renamed while other keys remain intuitive.",
+      "expected_row_id": "case_id",
+      "expected_target": "risk_score",
+      "expected_time": "period_label",
+      "expected_entity": [
+        "site_id"
+      ],
+      "expected_category": [
+        "category_name"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "site_id"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "category_name"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_03_changed_period_count",
+      "description": "Different number of train and prediction periods with non-Task-A-like period labels.",
+      "expected_row_id": "forecast_id",
+      "expected_target": "outcome_value",
+      "expected_time": "time_bucket",
+      "expected_entity": [
+        "unit_code"
+      ],
+      "expected_category": [
+        "event_class"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "unit_code"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "event_class"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_04_changed_category_names",
+      "description": "Category labels are unrelated to the local Task A domain.",
+      "expected_row_id": "row_id",
+      "expected_target": "severity_index",
+      "expected_time": "month_key",
+      "expected_entity": [
+        "region_name"
+      ],
+      "expected_category": [
+        "condition_type"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "region_name"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "condition_type"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_05_missing_covariates",
+      "description": "Train and prediction covariates differ and contain missing values.",
+      "expected_row_id": "record_id",
+      "expected_target": "service_rate",
+      "expected_time": "period_code",
+      "expected_entity": [
+        "location_code"
+      ],
+      "expected_category": [
+        "service_type"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "location_code"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "service_type"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_06_no_category_column",
+      "description": "Panel data with time and entity but no category column.",
+      "expected_row_id": "row_id",
+      "expected_target": "demand_level",
+      "expected_time": "cycle_id",
+      "expected_entity": [
+        "facility_id"
+      ],
+      "expected_category": [],
+      "acceptable_entity_alternatives": [
+        [
+          "facility_id"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        []
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_07_no_time_column_tabular",
+      "description": "Plain tabular regression without time or panel keys.",
+      "expected_row_id": "sample_key",
+      "expected_target": "response_value",
+      "expected_time": null,
+      "expected_entity": [],
+      "expected_category": [],
+      "acceptable_entity_alternatives": [
+        []
+      ],
+      "acceptable_category_alternatives": [
+        []
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": false,
+      "expect_panel_history_safety": "not_applicable",
+      "expected_validation_strategy": "random_holdout",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_08_partial_description",
+      "description": "DATA_DESCRIPTION omits entity/category/metric but files and sample submission are usable.",
+      "expected_row_id": "forecast_row",
+      "expected_target": "target_level",
+      "expected_time": "date_code",
+      "expected_entity": [
+        "area_id"
+      ],
+      "expected_category": [
+        "case_type"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "area_id"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "case_type"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_09_vague_or_misleading_description",
+      "description": "Description mentions files but does not clearly name the target.",
+      "expected_row_id": "ticket_id",
+      "expected_target": "future_load",
+      "expected_time": "window_label",
+      "expected_entity": [
+        "service_area"
+      ],
+      "expected_category": [
+        "work_kind"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "service_area"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "work_kind"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_10_missing_optional_text_column",
+      "description": "Optional text-like covariate appears on only one side of train/prediction.",
+      "expected_row_id": "row_key",
+      "expected_target": "volume_index",
+      "expected_time": "report_month",
+      "expected_entity": [
+        "branch_id"
+      ],
+      "expected_category": [
+        "activity_type"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "branch_id"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "activity_type"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_11_panel_lag_signal",
+      "description": "Panel data where the target strongly depends on previous target values.",
+      "expected_row_id": "panel_row_id",
+      "expected_target": "future_rate",
+      "expected_time": "month_id",
+      "expected_entity": [
+        "region_id"
+      ],
+      "expected_category": [
+        "signal_type"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "region_id"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "signal_type"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_12_panel_lag_no_leakage_block",
+      "description": "Panel validation block checks that lag features do not use validation targets.",
+      "expected_row_id": "forecast_key",
+      "expected_target": "load_index",
+      "expected_time": "period_token",
+      "expected_entity": [
+        "unit_id"
+      ],
+      "expected_category": [
+        "event_group"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "unit_id"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "event_group"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_13_unseen_future_periods",
+      "description": "Prediction periods are future date-like values unseen in training.",
+      "expected_row_id": "future_id",
+      "expected_target": "demand_score",
+      "expected_time": "service_month",
+      "expected_entity": [
+        "service_region"
+      ],
+      "expected_category": [
+        "demand_class"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "service_region"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "demand_class"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_14_no_panel_history_possible",
+      "description": "Plain tabular data where panel history must be disabled gracefully.",
+      "expected_row_id": "example_id",
+      "expected_target": "outcome_score",
+      "expected_time": null,
+      "expected_entity": [],
+      "expected_category": [],
+      "acceptable_entity_alternatives": [
+        []
+      ],
+      "acceptable_category_alternatives": [
+        []
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": false,
+      "expect_panel_history_safety": "not_applicable",
+      "expected_validation_strategy": "random_holdout",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_15_unseen_entity_in_prediction",
+      "description": "Prediction data includes an entity not present in training history.",
+      "expected_row_id": "entity_row_id",
+      "expected_target": "capacity_value",
+      "expected_time": "time_step",
+      "expected_entity": [
+        "entity_code"
+      ],
+      "expected_category": [
+        "service_group"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "entity_code"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "service_group"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_16_validation_time_multi_origin",
+      "description": "Enough panel periods for automatic multi-origin time validation.",
+      "expected_row_id": "validation_row_id",
+      "expected_target": "forecast_value",
+      "expected_time": "period_label",
+      "expected_entity": [
+        "region_unit"
+      ],
+      "expected_category": [
+        "service_class"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "region_unit"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "service_class"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_17_validation_time_last_block_few_periods",
+      "description": "Few time periods should trigger last-block holdout validation.",
+      "expected_row_id": "few_period_id",
+      "expected_target": "risk_value",
+      "expected_time": "short_period",
+      "expected_entity": [
+        "area_code"
+      ],
+      "expected_category": [
+        "risk_band"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "area_code"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "risk_band"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_last_block",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_18_validation_group_holdout_no_time",
+      "description": "No time column but enough entity groups for group holdout.",
+      "expected_row_id": "group_row_id",
+      "expected_target": "group_response",
+      "expected_time": null,
+      "expected_entity": [
+        "entity_group"
+      ],
+      "expected_category": [],
+      "acceptable_entity_alternatives": [
+        [
+          "entity_group"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        []
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": false,
+      "expect_panel_history_safety": "not_applicable",
+      "expected_validation_strategy": "group_holdout",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_19_validation_random_holdout_tabular",
+      "description": "Plain tabular data without time or group columns.",
+      "expected_row_id": "tabular_id",
+      "expected_target": "plain_target",
+      "expected_time": null,
+      "expected_entity": [],
+      "expected_category": [],
+      "acceptable_entity_alternatives": [
+        []
+      ],
+      "acceptable_category_alternatives": [
+        []
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": false,
+      "expect_panel_history_safety": "not_applicable",
+      "expected_validation_strategy": "random_holdout",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_20_block_metric_category_average",
+      "description": "Description requests equal category block MAE.",
+      "expected_row_id": "block_row_id",
+      "expected_target": "block_target",
+      "expected_time": "block_period",
+      "expected_entity": [
+        "block_region"
+      ],
+      "expected_category": [
+        "evaluation_block"
+      ],
+      "acceptable_entity_alternatives": [
+        [
+          "block_region"
+        ]
+      ],
+      "acceptable_category_alternatives": [
+        [
+          "evaluation_block"
+        ]
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": true,
+      "expect_panel_history_safety": "pass",
+      "expected_validation_strategy": "time_multi_origin",
+      "expected_metric": "block_mae",
+      "expected_block_column": "evaluation_block",
+      "expect_tie_breaker": false,
+      "must_pass": true
+    },
+    {
+      "case_id": "case_21_validation_tie_breaker",
+      "description": "Nearly constant target values should exercise simpler-model tie breaking.",
+      "expected_row_id": "tie_row_id",
+      "expected_target": "tie_target",
+      "expected_time": null,
+      "expected_entity": [],
+      "expected_category": [],
+      "acceptable_entity_alternatives": [
+        []
+      ],
+      "acceptable_category_alternatives": [
+        []
+      ],
+      "target_nonnegative": true,
+      "expect_panel_history_enabled": false,
+      "expect_panel_history_safety": "not_applicable",
+      "expected_validation_strategy": "random_holdout",
+      "expected_metric": "mae",
+      "expected_block_column": null,
+      "expect_tie_breaker": true,
+      "must_pass": true
+    }
+  ]
+}

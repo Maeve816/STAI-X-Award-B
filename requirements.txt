@@ -1,0 +1,16 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+reportlab
+Pillow
+python-docx
+pyarrow
+pytest
+optuna
+# Optional gradient-boosting libraries. The registry tags these models with
+# `optional_dependency` and skips them when the package is absent, so they can be
+# omitted for a minimal/CPU-safe deployment.
+xgboost
+lightgbm
+catboost
